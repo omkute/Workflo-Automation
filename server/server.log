@@ -1,0 +1,101 @@
+
+> server@1.0.0 dev
+> tsx watch --env-file=.env src/index.ts
+
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+Server running on port 4000
+(node:26381) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 'verify-full'.
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PrismaClientKnownRequestError: 
+Invalid `prisma.user.findUnique()` invocation in
+/Users/omkute/Desktop/workflow-automation/server/src/routes/auth.ts:25:44
+
+  22 try {
+  23   const { email, password, name } = registerSchema.parse(req.body);
+  24 
+→ 25   const existingUser = await prisma.user.findUnique(
+The table `public.User` does not exist in the current database.
+    at zr.handleRequestError (/Users/omkute/Desktop/workflow-automation/server/node_modules/@prisma/client/src/runtime/RequestHandler.ts:237:13)
+    at zr.handleAndLogRequestError (/Users/omkute/Desktop/workflow-automation/server/node_modules/@prisma/client/src/runtime/RequestHandler.ts:183:12)
+    at zr.request (/Users/omkute/Desktop/workflow-automation/server/node_modules/@prisma/client/src/runtime/RequestHandler.ts:152:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async a (/Users/omkute/Desktop/workflow-automation/server/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:963:24)
+    at async <anonymous> (/Users/omkute/Desktop/workflow-automation/server/src/routes/auth.ts:25:26) {
+  code: 'P2021',
+  meta: {
+    modelName: 'User',
+    driverAdapterError: DriverAdapterError: TableDoesNotExist
+        at PrismaPgAdapter.onError (/Users/omkute/Desktop/workflow-automation/server/node_modules/@prisma/adapter-pg/dist/index.js:678:11)
+        at PrismaPgAdapter.performIO (/Users/omkute/Desktop/workflow-automation/server/node_modules/@prisma/adapter-pg/dist/index.js:673:12)
+        at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at async PrismaPgAdapter.queryRaw (/Users/omkute/Desktop/workflow-automation/server/node_modules/@prisma/adapter-pg/dist/index.js:604:30)
+        at async e.interpretNode (/Users/omkute/Desktop/workflow-automation/server/node_modules/@prisma/client-engine-runtime/src/interpreter/query-interpreter.ts:186:26)
+        at async e.interpretNode (/Users/omkute/Desktop/workflow-automation/server/node_modules/@prisma/client-engine-runtime/src/interpreter/query-interpreter.ts:213:41)
+        at async e.interpretNode (/Users/omkute/Desktop/workflow-automation/server/node_modules/@prisma/client-engine-runtime/src/interpreter/query-interpreter.ts:272:41)
+        at async e.run (/Users/omkute/Desktop/workflow-automation/server/node_modules/@prisma/client-engine-runtime/src/interpreter/query-interpreter.ts:94:23)
+        at async e.execute (/Users/omkute/Desktop/workflow-automation/server/node_modules/@prisma/client/src/runtime/core/engines/client/LocalExecutor.ts:81:12)
+        at async jt.request (/Users/omkute/Desktop/workflow-automation/server/node_modules/@prisma/client/src/runtime/core/engines/client/ClientEngine.ts:504:22) {
+      cause: [Object]
+    }
+  },
+  clientVersion: '7.8.0'
+}
+PrismaClientKnownRequestError: 
+Invalid `prisma.user.findUnique()` invocation in
+/Users/omkute/Desktop/workflow-automation/server/src/routes/auth.ts:25:44
+
+  22 try {
+  23   const { email, password, name } = registerSchema.parse(req.body);
+  24 
+→ 25   const existingUser = await prisma.user.findUnique(
+The table `public.User` does not exist in the current database.
+    at zr.handleRequestError (/Users/omkute/Desktop/workflow-automation/server/node_modules/@prisma/client/src/runtime/RequestHandler.ts:237:13)
+    at zr.handleAndLogRequestError (/Users/omkute/Desktop/workflow-automation/server/node_modules/@prisma/client/src/runtime/RequestHandler.ts:183:12)
+    at zr.request (/Users/omkute/Desktop/workflow-automation/server/node_modules/@prisma/client/src/runtime/RequestHandler.ts:152:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async a (/Users/omkute/Desktop/workflow-automation/server/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:963:24)
+    at async <anonymous> (/Users/omkute/Desktop/workflow-automation/server/src/routes/auth.ts:25:26) {
+  code: 'P2021',
+  meta: {
+    modelName: 'User',
+    driverAdapterError: DriverAdapterError: TableDoesNotExist
+        at PrismaPgAdapter.onError (/Users/omkute/Desktop/workflow-automation/server/node_modules/@prisma/adapter-pg/dist/index.js:678:11)
+        at PrismaPgAdapter.performIO (/Users/omkute/Desktop/workflow-automation/server/node_modules/@prisma/adapter-pg/dist/index.js:673:12)
+        at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at async PrismaPgAdapter.queryRaw (/Users/omkute/Desktop/workflow-automation/server/node_modules/@prisma/adapter-pg/dist/index.js:604:30)
+        at async e.interpretNode (/Users/omkute/Desktop/workflow-automation/server/node_modules/@prisma/client-engine-runtime/src/interpreter/query-interpreter.ts:186:26)
+        at async e.interpretNode (/Users/omkute/Desktop/workflow-automation/server/node_modules/@prisma/client-engine-runtime/src/interpreter/query-interpreter.ts:213:41)
+        at async e.interpretNode (/Users/omkute/Desktop/workflow-automation/server/node_modules/@prisma/client-engine-runtime/src/interpreter/query-interpreter.ts:272:41)
+        at async e.run (/Users/omkute/Desktop/workflow-automation/server/node_modules/@prisma/client-engine-runtime/src/interpreter/query-interpreter.ts:94:23)
+        at async e.execute (/Users/omkute/Desktop/workflow-automation/server/node_modules/@prisma/client/src/runtime/core/engines/client/LocalExecutor.ts:81:12)
+        at async jt.request (/Users/omkute/Desktop/workflow-automation/server/node_modules/@prisma/client/src/runtime/core/engines/client/ClientEngine.ts:504:22) {
+      cause: [Object]
+    }
+  },
+  clientVersion: '7.8.0'
+}
+5:43:54 pm [tsx] change in ./src/index.ts Restarting...
+c◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+Server running on port 4000
+8:51:06 am [tsx] change in ./src/index.ts Rerunning...
+c◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+Server running on port 4000
+(node:30707) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 'verify-full'.
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TypeError: Cannot read properties of undefined (reading 'inputData')
+    at <anonymous> (/Users/omkute/Desktop/workflow-automation/server/src/routes/execution.ts:25:29)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
